@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نَفَس - التحليل الذكي لسرطان الرئة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<div class="animated-bg">
+    <svg id="visual" viewBox="0 0 900 600" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"
+        xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1">
+        <defs>
+            <filter id="blur1" x="-10%" y="-10%" width="120%" height="120%">
+                <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
+                <feGaussianBlur stdDeviation="161" result="effect1_foregroundBlur"></feGaussianBlur>
+            </filter>
+        </defs>
+        <rect width="900" height="600" fill="#e0f7f5"></rect>
+        <g filter="url(#blur1)">
+            <circle cx="193" cy="236" fill="#2bb3a3" r="357"></circle>
+            <circle cx="872" cy="346" fill="#e0f7f5" r="357"></circle>
+            <circle cx="300" cy="388" fill="#2bb3a3" r="357"></circle>
+            <circle cx="671" cy="375" fill="#2bb3a3" r="357"></circle>
+            <circle cx="826" cy="162" fill="#e0f7f5" r="357"></circle>
+            <circle cx="591" cy="23" fill="#2bb3a3" r="357"></circle>
+        </g>
+    </svg>
+</div>
+
+<button id="lang-btn" class="lang-btn-corner" onclick="toggleLanguage()">English</button>
+
+<!-- Global Corner Logo -->
+<div id="global-logo-container">
+    <img src="../logos/image.png" alt="Nafas Logo" class="corner-logo">
+</div>
+
+<div class="container">
+    <div id="hero-section" class="glass-card active-screen">
+        <img src="../logos/image.png" alt="Nafas Logo" class="main-logo">
+        <h1 class="brand-title">نَفَس</h1>
+        <p class="subtitle">الذكاء الاصطناعي من أجل طمأنينتك</p>
+
+        <div class="intro-box">
+            <p id="intro-brief-text"></p>
+        </div>
+
+        <div id="daily-tip-box" class="tip-box">
+            <span class="pulse-icon">💡</span>
+            <p id="daily-tip-text">جاري جلب نصيحة اليوم...</p>
+        </div>
+        <button class="primary-btn" onclick="startAssessment()">ابدأ التقييم الآن</button>
+    </div>
+
+    <div id="wizard-section" class="glass-card hidden-screen">
+        <div id="q-counter" class="question-counter"></div>
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="question-container" class="question-container">
+        </div>
+        <p id="validation-error" class="validation-error"></p>
+        <div class="nav-buttons">
+            <button id="btn-back" class="secondary-btn" onclick="prevQuestion()">الخلف</button>
+            <button id="btn-next" class="primary-btn" onclick="nextQuestion()">التالي</button>
+        </div>
+    </div>
+
+    <div id="result-section" class="glass-card hidden-screen">
+        <h2 id="result-heading" class="result-heading">جاري التحليل...</h2>
+
+        <div class="result-content-layout">
+            <div class="result-sidebar">
+                <div class="advices-wrapper">
+                    <div class="ai-advice-box">
+                        <h3>توصيات "نَفَس" المخصصة:</h3>
+                        <p id="ai-advice-text"></p>
+                    </div>
+                    <div class="tip-box">
+                        <span class="pulse-icon">💡</span>
+                        <strong id="result-tip-label">نصيحة لك: </strong>
+                        <span id="result-daily-tip-text">جاري جلب النصيحة...</span>
+                    </div>
+                </div>
+                <button id="btn-restart" class="secondary-btn btn-full mt-20" onclick="location.reload()">إجراء فحص
+                    جديد</button>
+            </div>
+
+            <div class="result-main">
+                <div id="map-container">
+                    <h3>أقرب المستشفيات والعيادات لك:</h3>
+                    <div id="map"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBiUog7sLYWwNUWMvFC1LI3iRcbXszNULY&libraries=places&language=ar&callback=initMap"
+    async defer></script>
+</body>
+
+</html>
